@@ -6,7 +6,7 @@
   <title>Liquid Reels Overlay · V2 Metaball</title>
   <link rel="stylesheet" href="styles-v2.css" />
 </head>
-<body>
+<body data-surface="aurora">
   <main class="v2-app">
     <header class="v2-header glass">
       <div>
@@ -23,6 +23,21 @@
 
       <aside class="v2-panel glass" aria-label="Metaball Einstellungen">
         <p class="v2-panel-title">Metaball V2</p>
+
+        <div class="v2-surface" role="group" aria-label="Surface Design">
+          <span class="v2-surface-label">Surface</span>
+          <div class="v2-surface-row">
+            <button class="v2-surface-btn active" type="button" data-surface="aurora">
+              Aurora
+            </button>
+            <button class="v2-surface-btn" type="button" data-surface="graphite">
+              Graphite
+            </button>
+            <button class="v2-surface-btn" type="button" data-surface="pearl">
+              Pearl
+            </button>
+          </div>
+        </div>
 
         <label class="v2-control">
           <span>Threshold</span>

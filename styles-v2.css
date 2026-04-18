@@ -1,4 +1,9 @@
 :root {
+  --v2-body-top: #030915;
+  --v2-body-mid: #06101f;
+  --v2-body-bottom: #081a2f;
+  --v2-orb-top: rgba(59, 130, 246, 0.28);
+  --v2-orb-bottom: rgba(14, 165, 233, 0.2);
   --v2-bg: #06101f;
   --v2-text: #f4f8ff;
   --v2-muted: rgba(244, 248, 255, 0.72);
@@ -8,6 +13,28 @@
   --v2-focus: rgba(255, 255, 255, 0.28);
   --v2-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   --v2-ease: cubic-bezier(0.22, 0.78, 0.3, 1);
+  --v2-link-line: rgba(255, 255, 255, 0.2);
+  --v2-link-bg: rgba(255, 255, 255, 0.08);
+  --v2-link-hover: rgba(255, 255, 255, 0.15);
+  --v2-surface-line: rgba(255, 255, 255, 0.2);
+  --v2-surface-bg: rgba(255, 255, 255, 0.08);
+  --v2-surface-active: rgba(255, 255, 255, 0.22);
+  --v2-surface-active-line: rgba(255, 255, 255, 0.34);
+  --v2-glow-a-strong: rgba(56, 189, 248, 0.5);
+  --v2-glow-a-fade: rgba(56, 189, 248, 0.04);
+  --v2-glow-b-strong: rgba(14, 165, 233, 0.54);
+  --v2-glow-b-fade: rgba(14, 165, 233, 0.04);
+  --v2-liquid-rim: rgba(255, 255, 255, 0.84);
+  --v2-liquid-gloss-opacity: 0.34;
+  --v2-core-line: rgba(255, 255, 255, 0.14);
+  --v2-core-bg: rgba(255, 255, 255, 0.08);
+  --v2-core-hover: rgba(255, 255, 255, 0.17);
+  --v2-btn-line: rgba(255, 255, 255, 0.26);
+  --v2-btn-bg: rgba(255, 255, 255, 0.1);
+  --v2-btn-active-bg: rgba(255, 255, 255, 0.19);
+  --v2-btn-active-glow: rgba(125, 211, 252, 0.22);
+  --v2-label-line: rgba(255, 255, 255, 0.2);
+  --v2-label-bg: rgba(255, 255, 255, 0.1);
 }
 
 * {
@@ -22,9 +49,9 @@ body {
   font-family: "Sora", "Avenir Next", "Segoe UI", sans-serif;
   color: var(--v2-text);
   background:
-    radial-gradient(circle at 18% 16%, rgba(59, 130, 246, 0.28), transparent 33%),
-    radial-gradient(circle at 84% 84%, rgba(14, 165, 233, 0.2), transparent 32%),
-    linear-gradient(160deg, #030915 0%, #06101f 48%, #081a2f 100%);
+    radial-gradient(circle at 18% 16%, var(--v2-orb-top), transparent 33%),
+    radial-gradient(circle at 84% 84%, var(--v2-orb-bottom), transparent 32%),
+    linear-gradient(160deg, var(--v2-body-top) 0%, var(--v2-body-mid) 48%, var(--v2-body-bottom) 100%);
 }
 
 .glass {
@@ -71,15 +98,15 @@ body {
   text-decoration: none;
   padding: 9px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--v2-link-line);
+  background: var(--v2-link-bg);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .v2-link:hover,
 .v2-link:focus-visible {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--v2-link-hover);
 }
 
 .v2-stage {
@@ -101,7 +128,7 @@ body {
   height: 280px;
   top: 10%;
   left: 6%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.5), rgba(56, 189, 248, 0.04));
+  background: radial-gradient(circle, var(--v2-glow-a-strong), var(--v2-glow-a-fade));
 }
 
 .v2-stage-glow-b {
@@ -109,7 +136,7 @@ body {
   height: 320px;
   right: 8%;
   bottom: 10%;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.54), rgba(14, 165, 233, 0.04));
+  background: radial-gradient(circle, var(--v2-glow-b-strong), var(--v2-glow-b-fade));
 }
 
 .v2-stage-grain {
@@ -172,6 +199,50 @@ body {
   line-height: 1.35;
 }
 
+.v2-surface {
+  margin: 0 0 11px;
+}
+
+.v2-surface-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  color: var(--v2-muted);
+}
+
+.v2-surface-row {
+  display: flex;
+  gap: 6px;
+}
+
+.v2-surface-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--v2-surface-line);
+  background: var(--v2-surface-bg);
+  color: var(--v2-text);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.16s ease;
+}
+
+.v2-surface-btn:hover,
+.v2-surface-btn:focus-visible {
+  background: var(--v2-link-hover);
+}
+
+.v2-surface-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.v2-surface-btn.active {
+  background: var(--v2-surface-active);
+  border-color: var(--v2-surface-active-line);
+}
+
 .v2-menu {
   --menu-progress: 1;
   --menu-ease: cubic-bezier(0.26, 0.78, 0.26, 1);
@@ -212,7 +283,7 @@ body {
 }
 
 .v2-liquid-rim {
-  stroke: rgba(255, 255, 255, 0.84);
+  stroke: var(--v2-liquid-rim);
   stroke-width: 2;
 }
 
@@ -220,7 +291,7 @@ body {
   stroke-width: 4.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.34;
+  opacity: var(--v2-liquid-gloss-opacity);
 }
 
 .v2-core {
@@ -233,9 +304,9 @@ body {
   width: 78px;
   height: 78px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--v2-core-line);
   color: var(--v2-text);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--v2-core-bg);
   font-size: 0.81rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -246,7 +317,7 @@ body {
 }
 
 .v2-core:hover {
-  background: rgba(255, 255, 255, 0.17);
+  background: var(--v2-core-hover);
 }
 
 .v2-core:focus-visible {
@@ -276,8 +347,8 @@ body {
   height: 64px;
   margin: -32px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--v2-btn-line);
+  background: var(--v2-btn-bg);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   display: grid;
   place-items: center;
@@ -304,13 +375,12 @@ body {
 .v2-btn img {
   width: 27px;
   height: 27px;
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.28));
 }
 
 .v2-btn.active {
-  border-color: rgba(255, 255, 255, 0.04);
-  background: rgba(255, 255, 255, 0.19);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32), 0 0 26px rgba(125, 211, 252, 0.22);
+  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--v2-btn-active-bg);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32), 0 0 26px var(--v2-btn-active-glow);
 }
 
 .v2-btn.is-dominant {
@@ -329,9 +399,89 @@ body {
   padding: 9px 14px;
   border-radius: 999px;
   font-size: 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--v2-label-line);
+  background: var(--v2-label-bg);
   transition: opacity 0.2s ease, transform 0.3s ease;
+}
+
+body[data-surface="graphite"] {
+  --v2-body-top: #020609;
+  --v2-body-mid: #050c11;
+  --v2-body-bottom: #0b1419;
+  --v2-orb-top: rgba(12, 255, 179, 0.22);
+  --v2-orb-bottom: rgba(0, 179, 255, 0.2);
+  --v2-text: #eafff9;
+  --v2-muted: rgba(206, 255, 244, 0.72);
+  --v2-line: rgba(120, 255, 222, 0.28);
+  --v2-panel: rgba(8, 18, 22, 0.72);
+  --v2-link-line: rgba(120, 255, 222, 0.34);
+  --v2-link-bg: rgba(10, 28, 30, 0.74);
+  --v2-link-hover: rgba(17, 52, 56, 0.8);
+  --v2-surface-line: rgba(120, 255, 222, 0.32);
+  --v2-surface-bg: rgba(10, 30, 32, 0.74);
+  --v2-surface-active: rgba(18, 64, 66, 0.84);
+  --v2-surface-active-line: rgba(148, 255, 231, 0.56);
+  --v2-glow-a-strong: rgba(23, 252, 183, 0.44);
+  --v2-glow-a-fade: rgba(23, 252, 183, 0.04);
+  --v2-glow-b-strong: rgba(0, 190, 255, 0.42);
+  --v2-glow-b-fade: rgba(0, 190, 255, 0.04);
+  --v2-liquid-rim: rgba(146, 255, 231, 0.96);
+  --v2-liquid-gloss-opacity: 0.44;
+  --v2-focus: rgba(121, 255, 222, 0.32);
+  --v2-core-line: rgba(123, 255, 228, 0.34);
+  --v2-core-bg: rgba(8, 22, 28, 0.76);
+  --v2-core-hover: rgba(20, 64, 68, 0.82);
+  --v2-btn-line: rgba(126, 255, 228, 0.42);
+  --v2-btn-bg: rgba(9, 24, 28, 0.78);
+  --v2-btn-active-bg: rgba(17, 51, 56, 0.88);
+  --v2-btn-active-glow: rgba(22, 252, 186, 0.3);
+  --v2-label-line: rgba(124, 255, 227, 0.34);
+  --v2-label-bg: rgba(9, 29, 31, 0.78);
+}
+
+body[data-surface="graphite"] .v2-app {
+  border-color: rgba(128, 255, 226, 0.2);
+}
+
+body[data-surface="pearl"] {
+  --v2-body-top: #dce7f4;
+  --v2-body-mid: #edf4ff;
+  --v2-body-bottom: #dce6f1;
+  --v2-orb-top: rgba(74, 163, 255, 0.3);
+  --v2-orb-bottom: rgba(29, 118, 233, 0.24);
+  --v2-text: #10253f;
+  --v2-muted: rgba(16, 37, 63, 0.62);
+  --v2-line: rgba(31, 74, 130, 0.24);
+  --v2-panel: rgba(255, 255, 255, 0.62);
+  --v2-shadow: 0 24px 60px rgba(29, 66, 117, 0.2);
+  --v2-link-line: rgba(31, 74, 130, 0.34);
+  --v2-link-bg: rgba(255, 255, 255, 0.7);
+  --v2-link-hover: rgba(229, 241, 255, 0.95);
+  --v2-surface-line: rgba(33, 78, 136, 0.3);
+  --v2-surface-bg: rgba(255, 255, 255, 0.74);
+  --v2-surface-active: rgba(198, 224, 255, 0.94);
+  --v2-surface-active-line: rgba(31, 95, 177, 0.54);
+  --v2-glow-a-strong: rgba(98, 167, 248, 0.42);
+  --v2-glow-a-fade: rgba(98, 167, 248, 0.06);
+  --v2-glow-b-strong: rgba(48, 137, 237, 0.4);
+  --v2-glow-b-fade: rgba(48, 137, 237, 0.05);
+  --v2-liquid-rim: rgba(66, 118, 189, 0.92);
+  --v2-liquid-gloss-opacity: 0.46;
+  --v2-focus: rgba(57, 115, 193, 0.28);
+  --v2-core-line: rgba(58, 112, 188, 0.28);
+  --v2-core-bg: rgba(235, 246, 255, 0.92);
+  --v2-core-hover: rgba(222, 239, 255, 0.96);
+  --v2-btn-line: rgba(58, 114, 194, 0.3);
+  --v2-btn-bg: rgba(241, 249, 255, 0.92);
+  --v2-btn-active-bg: rgba(212, 232, 255, 0.96);
+  --v2-btn-active-glow: rgba(71, 134, 213, 0.28);
+  --v2-label-line: rgba(48, 101, 176, 0.3);
+  --v2-label-bg: rgba(232, 245, 255, 0.92);
+}
+
+body[data-surface="pearl"] .v2-stage-grain {
+  opacity: 0.08;
+  mix-blend-mode: multiply;
 }
 
 .v2-menu.is-collapsed .v2-label {

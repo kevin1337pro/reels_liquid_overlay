@@ -7,6 +7,9 @@ const thresholdSlider = document.getElementById("thresholdSlider");
 const thresholdValue = document.getElementById("thresholdValue");
 const gridSlider = document.getElementById("gridSlider");
 const gridValue = document.getElementById("gridValue");
+const surfaceButtons = [...document.querySelectorAll(".v2-surface-btn")];
+
+const validSurfaces = new Set(["aurora", "graphite", "pearl"]);
 
 const VIEWBOX_SIZE = 260;
 const CENTER = VIEWBOX_SIZE / 2;
@@ -49,6 +52,10 @@ const state = {
   menuOpen: (menu?.dataset.menuOpen ?? "true") === "true",
   threshold: Number(thresholdSlider?.value ?? THRESHOLD_DEFAULT),
   gridStep: Number(gridSlider?.value ?? METABALL_STEP_DEFAULT),
+  surface:
+    validSurfaces.has(document.body?.dataset.surface ?? "")
+      ? document.body.dataset.surface
+      : "aurora",
   activeButton: null,
   hoverButton: null,
   currentTarget: { x: CENTER, y: CENTER - ORBIT_RADIUS, r: TARGET_RADIUS },
@@ -152,6 +159,19 @@ function updateControlOutputs() {
   if (gridValue) {
     gridValue.textContent = `${state.gridStep.toFixed(2)} px`;
   }
+}
+
+function setSurface(nextSurface) {
+  const surface = validSurfaces.has(nextSurface) ? nextSurface : "aurora";
+  state.surface = surface;
+
+  if (document.body) {
+    document.body.dataset.surface = surface;
+  }
+
+  surfaceButtons.forEach((button) => {
+    button.classList.toggle("active", button.dataset.surface === surface);
+  });
 }
 
 function positionButtons() {
@@ -581,6 +601,12 @@ gridSlider?.addEventListener("input", () => {
   renderMetaball();
 });
 
+surfaceButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setSurface(button.dataset.surface ?? "aurora");
+  });
+});
+
 window.LiquidReelsOverlayV2 = {
   setMenuOpen,
   toggleMenu: () => setMenuOpen(!state.menuOpen),
@@ -600,6 +626,7 @@ window.LiquidReelsOverlayV2 = {
     updateControlOutputs();
     renderMetaball();
   },
+  setSurface,
   activate(actionKey) {
     const target = buttons.find((button) => button.dataset.action === actionKey);
     if (!target) {
@@ -614,6 +641,7 @@ window.LiquidReelsOverlayV2 = {
 };
 
 positionButtons();
+setSurface(state.surface);
 updateControlOutputs();
 const initialActive = document.querySelector(".v2-btn.active") ?? buttons[0];
 if (initialActive) {

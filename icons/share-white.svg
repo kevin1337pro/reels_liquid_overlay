@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1.2" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <g stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
-    <ellipse cx="10" cy="22" rx="4" ry="6" opacity="0.95"/>
-    <ellipse cx="8" cy="32" rx="2.6" ry="4.2" opacity="0.85"/>
-    <ellipse cx="10" cy="42" rx="3.3" ry="5.2" opacity="0.9"/>
-    <path d="M19 33l26-10-8 22-7-8-11-4z" /><path d="M45 23L30 37" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="6" cy="12" r="2" />
+  <circle cx="18" cy="6" r="2" />
+  <circle cx="18" cy="18" r="2" />
+  <path d="M7.8 10.9 16.2 7.1" />
+  <path d="M7.8 13.1 16.2 16.9" />
 </svg>

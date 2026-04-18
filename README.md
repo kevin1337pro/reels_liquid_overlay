@@ -13,6 +13,7 @@ Dieses Repository ist als vollständiges Demo-Projekt initialisiert und erweiter
 - Menü-Transition mit Dominanzwechsel (Grow, Neighbor-Reaction, Liquid-Pull, Return)
 - konsistente Umsetzung für Vanilla und React
 - V2-Demo mit Metaball-Field + Marching-Squares-Contour (`index-v2.html`)
+- V2-Surface-Presets: `Aurora`, `Graphite`, `Pearl` (rein visuell)
 
 ## Struktur
 
