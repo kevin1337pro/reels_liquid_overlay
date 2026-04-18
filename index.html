@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid Reels Overlay</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="phone-frame" data-density="comfortable">
+    <section class="reel-stage" data-theme="ocean">
+      <div class="bg-orb orb-a"></div>
+      <div class="bg-orb orb-b"></div>
+      <div class="grain"></div>
+
+      <div class="top-bar glass">
+        <div>
+          <p class="eyebrow">PHINIX · LIQUID UI</p>
+          <h1>Future Motion Screen</h1>
+        </div>
+        <div class="live-pill">LIVE</div>
+      </div>
+
+      <div class="content-copy glass soft">
+        <h2>Scroll-stoppende DOOH-Oberfläche</h2>
+        <p>Ein 9:16 Premium-Overlay mit radialem Liquid-Menü, das wie ein Social-Reel wirkt und deinen Screen sofort futuristisch macht.</p>
+        <div class="cta-row">
+          <span>Mehr Interaktion</span>
+          <span>Mehr Aufmerksamkeit</span>
+        </div>
+      </div>
+
+      <div class="bottom-meta glass soft">
+        <div>
+          <strong>@phinix.screens</strong>
+          <p>Liquid navigation concept · premium UI prototype</p>
+        </div>
+        <button class="scan-btn" id="scanBtn" type="button" data-action="open_qr">QR öffnen</button>
+      </div>
+
+      <div class="edge-tune glass soft" id="edgeTunePanel">
+        <p class="edge-tune-title">Steg Randkontakt</p>
+        <div class="edge-tune-row">
+          <input
+            id="edgeTightnessSlider"
+            class="edge-slider"
+            type="range"
+            min="0.5"
+            max="2"
+            step="0.05"
+            value="1.25"
+            aria-label="Steg Randkontakt"
+          />
+          <output id="edgeTightnessValue" for="edgeTightnessSlider">1.25</output>
+        </div>
+        <div class="edge-presets" role="group" aria-label="Randkontakt Presets">
+          <button class="edge-preset-btn" type="button" data-edge-preset="subtle">Subtle</button>
+          <button class="edge-preset-btn active" type="button" data-edge-preset="default">Default</button>
+          <button class="edge-preset-btn" type="button" data-edge-preset="tight">Tight</button>
+        </div>
+      </div>
+
+      <div class="menu-anchor" data-menu-open="true">
+        <svg class="liquid-link" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="liquidBridgeBase" x1="20%" y1="12%" x2="82%" y2="88%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.18)" />
+              <stop offset="46%" stop-color="rgba(255,255,255,0.13)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0.1)" />
+            </linearGradient>
+            <linearGradient id="liquidBridgeGloss" x1="18%" y1="8%" x2="78%" y2="90%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.26)" />
+              <stop offset="38%" stop-color="rgba(255,255,255,0.08)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+            </linearGradient>
+            <filter id="liquidGlassFx" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="1.35" result="liquidSoft" />
+              <feBlend in="SourceGraphic" in2="liquidSoft" mode="normal" result="liquidBase" />
+              <feDropShadow in="liquidBase" dx="0" dy="9" stdDeviation="8.5" flood-color="#000000" flood-opacity="0.22" />
+            </filter>
+          </defs>
+          <path id="liquidPath" class="liquid-bridge-base" d="" fill="url(#liquidBridgeBase)" filter="url(#liquidGlassFx)" opacity="0.88"></path>
+          <use href="#liquidPath" class="liquid-bridge-rim" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"></use>
+          <use href="#liquidPath" class="liquid-bridge-gloss" fill="none" stroke="url(#liquidBridgeGloss)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></use>
+        </svg>
+
+        <button class="menu-core glass" id="menuToggle" type="button" aria-label="Menü umschalten" aria-expanded="true">MENU</button>
+
+        <button class="menu-btn active" type="button" data-angle="-90" data-label="Plus" data-action="plus" aria-pressed="true">
+          <img src="icons/plus-white.svg" alt="Plus" />
+        </button>
+        <button class="menu-btn" type="button" data-angle="-38" data-label="Herz" data-action="like" aria-pressed="false">
+          <img src="icons/heart-white.svg" alt="Herz" />
+        </button>
+        <button class="menu-btn" type="button" data-angle="10" data-label="Weiterleiten" data-action="share" aria-pressed="false">
+          <img src="icons/share-white.svg" alt="Weiterleiten" />
+        </button>
+        <button class="menu-btn" type="button" data-angle="58" data-label="Speichern" data-action="save" aria-pressed="false">
+          <img src="icons/save-white.svg" alt="Speichern" />
+        </button>
+        <button class="menu-btn" type="button" data-angle="106" data-label="Einstellungen" data-action="settings" aria-pressed="false">
+          <img src="icons/settings-white.svg" alt="Einstellungen" />
+        </button>
+        <button class="menu-btn" type="button" data-angle="154" data-label="Aufklappen" data-action="expand" aria-pressed="false">
+          <img src="icons/expand-white.svg" alt="Aufklappen" />
+        </button>
+        <button class="menu-btn" type="button" data-angle="202" data-label="Absenden" data-action="send" aria-pressed="false">
+          <img src="icons/send-white.svg" alt="Absenden" />
+        </button>
+
+        <div class="menu-label glass soft" id="menuLabel" aria-live="polite">Plus</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
