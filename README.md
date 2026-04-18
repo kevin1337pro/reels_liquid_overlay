@@ -12,14 +12,18 @@ Dieses Repository ist als vollständiges Demo-Projekt initialisiert und erweiter
 - gestaffelte Entry-Animation (ohne externe Lib)
 - Menü-Transition mit Dominanzwechsel (Grow, Neighbor-Reaction, Liquid-Pull, Return)
 - konsistente Umsetzung für Vanilla und React
+- V2-Demo mit Metaball-Field + Marching-Squares-Contour (`index-v2.html`)
 
 ## Struktur
 
 ```text
 reels_liquid_overlay/
 ├─ index.html
+├─ index-v2.html
 ├─ styles.css
+├─ styles-v2.css
 ├─ script.js
+├─ script-v2.js
 ├─ LiquidReelsOverlay.jsx
 ├─ liquidReelsOverlay.css
 ├─ icons/
@@ -37,6 +41,9 @@ npm run dev
 ```
 
 Dann öffnen: `http://localhost:4173`
+
+- V1: `http://localhost:4173/index.html`
+- V2 (Metaball): `http://localhost:4173/index-v2.html`
 
 ## Vanilla API (`script.js`)
 

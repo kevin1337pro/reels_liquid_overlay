@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid Reels Overlay · V2 Metaball</title>
+  <link rel="stylesheet" href="styles-v2.css" />
+</head>
+<body>
+  <main class="v2-app">
+    <header class="v2-header glass">
+      <div>
+        <p class="v2-kicker">LIQUID UI · V2</p>
+        <h1>Metaball Morph Navigation</h1>
+      </div>
+      <a class="v2-link" href="./index.html">V1 öffnen</a>
+    </header>
+
+    <section class="v2-stage glass">
+      <div class="v2-stage-glow v2-stage-glow-a"></div>
+      <div class="v2-stage-glow v2-stage-glow-b"></div>
+      <div class="v2-stage-grain"></div>
+
+      <aside class="v2-panel glass" aria-label="Metaball Einstellungen">
+        <p class="v2-panel-title">Metaball V2</p>
+
+        <label class="v2-control">
+          <span>Threshold</span>
+          <input id="thresholdSlider" type="range" min="0.68" max="0.84" step="0.005" value="0.74" />
+          <output id="thresholdValue">0.740</output>
+        </label>
+
+        <label class="v2-control">
+          <span>Raster</span>
+          <input id="gridSlider" type="range" min="2" max="4" step="0.25" value="2.5" />
+          <output id="gridValue">2.50 px</output>
+        </label>
+
+        <p class="v2-panel-copy">
+          Implizites Feld + Marching Squares. Der Steg entsteht aus dem Field-Threshold, nicht aus
+          fixer Bezier-Geometrie.
+        </p>
+      </aside>
+
+      <div class="v2-menu" id="v2Menu" data-menu-open="true">
+        <svg class="v2-liquid" viewBox="0 0 260 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="v2LiquidFill" x1="18%" y1="12%" x2="82%" y2="88%">
+              <stop offset="0%" stop-color="rgba(255, 255, 255, 0.2)"></stop>
+              <stop offset="48%" stop-color="rgba(255, 255, 255, 0.13)"></stop>
+              <stop offset="100%" stop-color="rgba(255, 255, 255, 0.09)"></stop>
+            </linearGradient>
+            <linearGradient id="v2LiquidGloss" x1="8%" y1="12%" x2="88%" y2="94%">
+              <stop offset="0%" stop-color="rgba(255, 255, 255, 0.24)"></stop>
+              <stop offset="52%" stop-color="rgba(255, 255, 255, 0.06)"></stop>
+              <stop offset="100%" stop-color="rgba(255, 255, 255, 0)"></stop>
+            </linearGradient>
+            <filter id="v2LiquidBlur" x="-24%" y="-24%" width="148%" height="148%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="1.25"></feGaussianBlur>
+            </filter>
+          </defs>
+
+          <path id="v2LiquidPath" class="v2-liquid-fill" fill="url(#v2LiquidFill)" filter="url(#v2LiquidBlur)"></path>
+          <use href="#v2LiquidPath" class="v2-liquid-rim" fill="none"></use>
+          <use href="#v2LiquidPath" class="v2-liquid-gloss" fill="none" stroke="url(#v2LiquidGloss)"></use>
+        </svg>
+
+        <button id="v2MenuToggle" class="v2-core glass" type="button" aria-expanded="true" aria-label="Menü umschalten">
+          MENU
+        </button>
+
+        <button class="v2-btn active" type="button" data-angle="-90" data-action="plus" data-label="Plus" aria-pressed="true">
+          <img src="icons/plus-white.svg" alt="Plus" />
+        </button>
+        <button class="v2-btn" type="button" data-angle="-40" data-action="like" data-label="Like" aria-pressed="false">
+          <img src="icons/heart-white.svg" alt="Like" />
+        </button>
+        <button class="v2-btn" type="button" data-angle="8" data-action="share" data-label="Weiterleiten" aria-pressed="false">
+          <img src="icons/share-white.svg" alt="Weiterleiten" />
+        </button>
+        <button class="v2-btn" type="button" data-angle="56" data-action="save" data-label="Speichern" aria-pressed="false">
+          <img src="icons/save-white.svg" alt="Speichern" />
+        </button>
+        <button class="v2-btn" type="button" data-angle="104" data-action="settings" data-label="Einstellungen" aria-pressed="false">
+          <img src="icons/settings-white.svg" alt="Einstellungen" />
+        </button>
+        <button class="v2-btn" type="button" data-angle="152" data-action="expand" data-label="Aufklappen" aria-pressed="false">
+          <img src="icons/expand-white.svg" alt="Aufklappen" />
+        </button>
+        <button class="v2-btn" type="button" data-angle="200" data-action="send" data-label="Absenden" aria-pressed="false">
+          <img src="icons/send-white.svg" alt="Absenden" />
+        </button>
+
+        <div class="v2-label glass" id="v2Label" aria-live="polite">Plus</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script-v2.js"></script>
+</body>
+</html>
